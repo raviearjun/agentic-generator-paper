@@ -6,7 +6,6 @@ Pipeline: 3-Layer Conversion Pipeline
 """
 
 import sys
-import yaml
 from dotenv import load_dotenv
 
 # Load .env from this directory BEFORE importing crew (which triggers crewai init)
@@ -17,32 +16,16 @@ from crew import GameBuilderCrew
 
 def run():
     """Run the GameBuilderCrew."""
-    print("## Welcome to the Game Crew")
-    print("-------------------------------")
-
-    with open('config/gamedesign.yaml', 'r', encoding='utf-8') as file:
-        examples = yaml.safe_load(file)
-
     inputs = {
-        'game': examples['example3_snake'],
+        'game': '',  # TODO: provide a value
     }
-    result = GameBuilderCrew().crew().kickoff(inputs=inputs)
-
-    print("\n\n########################")
-    print("## Here is the result")
-    print("########################\n")
-    print("final code for the game:")
-    print(result)
-    return result
+    GameBuilderCrew().crew().kickoff(inputs=inputs)
 
 
 def train():
     """Train the GameBuilderCrew for a given number of iterations."""
-    with open('config/gamedesign.yaml', 'r', encoding='utf-8') as file:
-        examples = yaml.safe_load(file)
-
     inputs = {
-        'game': examples['example1_pacman'],
+        'game': '',  # TODO: provide a value
     }
     try:
         GameBuilderCrew().crew().train(
