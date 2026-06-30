@@ -90,3 +90,4 @@ const workflow = new StateGraph(UnnamedProjectAnnotation)
 
 export const graph = workflow.compile();
 graph.name = "UnnamedProject";
+// Workflow: writer_workflow

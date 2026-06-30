@@ -81,3 +81,5 @@ const workflow = new StateGraph(UnnamedProjectAnnotation)
 
 export const graph = workflow.compile();
 graph.name = "UnnamedProject";
+// Workflow: open_code_graph_pattern
+// Workflow: Open Code Graph

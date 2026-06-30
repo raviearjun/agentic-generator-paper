@@ -90,8 +90,9 @@ Tool to get current weather for a location. Wraps geocoding and open-meteo APIs 
 
 Workflow that fetches weather for a city and plans activities. Input schema: { city: string }. Produces activities text.
 
-**Steps:** 1
+**Steps:** 2
 1. fetch-weather task
+2. plan-activities
 
 ### weather-workflow-with-tool-and-agent
 

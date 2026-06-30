@@ -27,3 +27,4 @@ const graph = new StateGraph(UnnamedProjectAnnotation)
 
 export const agent = graph.compile();
 agent.name = "UnnamedProject";
+// Workflow: chat_agent_state_graph

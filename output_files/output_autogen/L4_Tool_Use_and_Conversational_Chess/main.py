@@ -53,24 +53,6 @@ async def main():
         else:
             print(result)
 
-        # ==================================================
-        # Workflow Step: task_make_move
-        # Workflow Edge: task_make_move -> task_make_move
-        # ==================================================
-        print("\n" + "=" * 80)
-        print("Executing step: task_make_move")
-        print("=" * 80)
-
-        task_prompt = """Call make_move(move) with a single move argument in UCI format when selecting a move to apply. Expect a textual confirmation describing the moved piece and board update."""
-        # Execute via the assigned agent: agent
-        result = await agent.run(task=task_prompt)
-
-        # Print step output
-        if hasattr(result, "messages") and result.messages:
-            print(result.messages[-1].content)
-        else:
-            print(result)
-
         print("\n" + "=" * 80)
         print("DONE")
         print("=" * 80)

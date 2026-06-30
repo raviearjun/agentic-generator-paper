@@ -195,3 +195,5 @@ const builder = new StateGraph(SupervisorAnnotation)
 
 export const graph = builder.compile();
 graph.name = "UnnamedProject";
+// Workflow: generative_ui_workflow
+// Workflow: Generative UI Agent Workflow

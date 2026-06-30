@@ -71,3 +71,5 @@ const workflow = new StateGraph(UnnamedProjectAnnotation)
 
 export const graph = workflow.compile();
 graph.name = "UnnamedProject";
+// Workflow: stockbroker_workflow
+// Workflow: Stockbroker

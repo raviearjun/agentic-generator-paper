@@ -75,23 +75,6 @@ async def main():
         else:
             print(result)
 
-        # ==================================================
-        # Workflow Step: blogpost_generation_task
-        # ==================================================
-        print("\n" + "=" * 80)
-        print("Executing step: blogpost_generation_task")
-        print("=" * 80)
-
-        task_prompt = """Task instructs the Writer to produce a concise but engaging blogpost about DeepLearning.AI within 100 words."""
-        # Execute via the assigned agent: writer_1
-        result = await writer_1.run(task=task_prompt)
-
-        # Print step output
-        if hasattr(result, "messages") and result.messages:
-            print(result.messages[-1].content)
-        else:
-            print(result)
-
         print("\n" + "=" * 80)
         print("DONE")
         print("=" * 80)
