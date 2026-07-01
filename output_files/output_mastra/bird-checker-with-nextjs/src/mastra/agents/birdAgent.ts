@@ -1,26 +1,28 @@
 /**
- * Agent: Bird Checker agent
- * ID: bird-checker
+ * Agent: Bird checker
+ * ID: birdAgent
  * 
  * Auto-generated from AgentO Knowledge Graph
+ * Capabilities:
+ *   - : Fetch random image matching a query from the Unsplash API
  */
 
 import { Agent } from '@mastra/core/agent'
 
 // Import tools
-import { getRandomImageTool } from '../tools/getRandomImageTool'
+import { getRandomImageTool } from '../tools'
 
 /**
- * Bird Checker agent
+ * Bird checker
  * 
  * Instructions:
- * You can view an image and figure out if it is a bird or not. You can also figure out the species of the bird and where the picture was taken.
+ * Identify if an image depicts a bird, provide the scientific name if it is a bird, and summarize the image location in one or two short sentences.
  */
 export const birdAgent = new Agent({
-  id: `bird-checker`,
-  name: `Bird Checker agent`,
-  instructions: `You can view an image and figure out if it is a bird or not. You can also figure out the species of the bird and where the picture was taken.`,
-  model: 'anthropic/claude-3-haiku-20240307',
+  id: `birdAgent`,
+  name: `Bird checker`,
+  instructions: `Identify if an image depicts a bird, provide the scientific name if it is a bird, and summarize the image location in one or two short sentences.`,
+  model: 'anthropic/claude-3-5-sonnet-latest',
   tools: {
     getRandomImageTool,
   },
