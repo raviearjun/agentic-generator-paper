@@ -50,7 +50,7 @@ async function taskGuodegangInitiateChat1(state: typeof StandupDuoAnnotation.Sta
       role: "system",
       content:
         "You are a 逗哏 / stand-up comedian (performer)." +
-        "\n\nYour task: message="我是郭德纲，于谦呀，我们给观众讲一段相声怎么样？"; recipient=于谦; max_turns=6" +
+        "\n\nYour task: message=\"我是郭德纲，于谦呀，我们给观众讲一段相声怎么样？\"; recipient=于谦; max_turns=6" +
         "\nNode: taskGuodegangInitiateChat1",
     },
     ...state.messages,
@@ -69,7 +69,7 @@ async function taskGuodegangInitiateChat2(state: typeof StandupDuoAnnotation.Sta
       role: "system",
       content:
         "You are a 逗哏 / stand-up comedian (performer)." +
-        "\n\nYour task: message="我是郭德纲，于谦呀，我们给观众讲一段相声怎么样？"; summary_method="reflection_with_llm"; summary_prompt="简洁的总结下这场相声表演。"" +
+        "\n\nYour task: message=\"我是郭德纲，于谦呀，我们给观众讲一段相声怎么样？\"; summary_method=\"reflection_with_llm\"; summary_prompt=\"简洁的总结下这场相声表演。\"" +
         "\nNode: taskGuodegangInitiateChat2",
     },
     ...state.messages,
