@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const RecruitmentCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -57,6 +61,7 @@ async function taskResearchCandidates(state: typeof RecruitmentCrewAnnotation.St
       role: "system",
       content:
         "You are a Job Candidate Researcher." +
+        "\n\nYour task: Conduct thorough research to find potential candidates for the specified job. Utilize various online resources and databases to gather a comprehensive list of potential candidates. Ensure that the candidates meet the job requirements provided.\n\nJob Requirements: {job_requirements}" +
         "\nNode: taskResearchCandidates",
     },
     ...state.messages,
@@ -75,6 +80,7 @@ async function taskMatchAndScoreCandidates(state: typeof RecruitmentCrewAnnotati
       role: "system",
       content:
         "You are a Candidate Matcher and Scorer." +
+        "\n\nYour task: Evaluate and match the candidates to the best job positions based on their qualifications and suitability. Score each candidate to reflect their alignment with the job requirements. Don't try to scrape people's linkedin, since you don't have access to it.\n\nJob Requirements: {job_requirements}" +
         "\nNode: taskMatchAndScoreCandidates",
     },
     ...state.messages,
@@ -93,6 +99,7 @@ async function taskOutreachStrategy(state: typeof RecruitmentCrewAnnotation.Stat
       role: "system",
       content:
         "You are a Candidate Outreach Strategist." +
+        "\n\nYour task: Develop a comprehensive strategy to reach out to the selected candidates. Create effective outreach methods and templates that can engage the candidates and encourage them to consider the job opportunity.\n\nJob Requirements: {job_requirements}" +
         "\nNode: taskOutreachStrategy",
     },
     ...state.messages,
@@ -111,6 +118,7 @@ async function taskReportCandidates(state: typeof RecruitmentCrewAnnotation.Stat
       role: "system",
       content:
         "You are a Candidate Reporting Specialist." +
+        "\n\nYour task: Compile a comprehensive report for recruiters on the best candidates to put forward. Summarize the findings from the previous tasks and provide clear recommendations based on the job requirements." +
         "\nNode: taskReportCandidates",
     },
     ...state.messages,

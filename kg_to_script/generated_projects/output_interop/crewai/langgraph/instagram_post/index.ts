@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const CopyCrewagentsforcopygenerationAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -57,6 +61,7 @@ async function taskProductAnalysis(state: typeof CopyCrewagentsforcopygeneration
       role: "system",
       content:
         "You are a Lead Market Analyst." +
+        "\n\nYour task: Analyze the given product website: {product_website}.\nExtra details provided by the customer: {product_details}.\nFocus on identifying unique features, benefits, and the overall narrative. Provide a final report articulating key selling points, market appeal, and suggestions for enhancement or positioning. Attention to detail and up-to-date (2024) context required." +
         "\nNode: taskProductAnalysis",
     },
     ...state.messages,
@@ -75,6 +80,7 @@ async function taskCompetitorAnalysis(state: typeof CopyCrewagentsforcopygenerat
       role: "system",
       content:
         "You are a Lead Market Analyst." +
+        "\n\nYour task: Explore competitors of: {product_website}.\nExtra details provided by the customer: {product_details}.\nIdentify the top 3 competitors and analyze their strategies, market positioning, and customer perception. Include context about the target website and detailed comparison." +
         "\nNode: taskCompetitorAnalysis",
     },
     ...state.messages,
@@ -93,6 +99,7 @@ async function taskCampaignDevelopment(state: typeof CopyCrewagentsforcopygenera
       role: "system",
       content:
         "You are a Chief Marketing Strategist." +
+        "\n\nYour task: Create a targeted marketing campaign for: {product_website}.\nExtra details provided by the customer: {product_details}.\nProduce strategy and creative content ideas designed to captivate the target audience. Provide ideas that resonate with the audience and include all available product/context information." +
         "\nNode: taskCampaignDevelopment",
     },
     ...state.messages,
@@ -111,6 +118,7 @@ async function taskInstagramAdCopy(state: typeof CopyCrewagentsforcopygeneration
       role: "system",
       content:
         "You are a Creative Content Creator." +
+        "\n\nYour task: Craft an engaging Instagram post copy. The copy should be punchy, captivating, concise, and aligned with the product marketing strategy. Focus on creating a message that resonates with the target audience and highlights the product's unique selling points." +
         "\nNode: taskInstagramAdCopy",
     },
     ...state.messages,
@@ -129,6 +137,7 @@ async function taskTakePhotograph(state: typeof CopyCrewagentsforcopygenerationA
       role: "system",
       content:
         "You are a Senior Photographer." +
+        "\n\nYour task: You MUST take the most amazing photo ever for an instagram post regarding the product. Provided ad copy: {copy}\nProduct: {product_website}\nExtra details: {product_details}\nImagine the photograph and describe it in a paragraph. Follow examples (professional wide shot, soft lighting, 4k, crisp, etc.). Do not show the actual product in photos." +
         "\nNode: taskTakePhotograph",
     },
     ...state.messages,
@@ -147,6 +156,7 @@ async function taskReviewPhoto(state: typeof CopyCrewagentsforcopygenerationAnno
       role: "system",
       content:
         "You are a Chief Creative Director." +
+        "\n\nYour task: Review the photos from the senior photographer. Ensure alignment with product goals; review, approve, ask clarifying questions or delegate follow-up work as necessary. When delegating, include the full draft as part of the information.\nProduct: {product_website}\nExtra details: {product_details}\nExamples: (high tech airplane in a beautiful blue sky ...; the last supper ...; a bearded old man in the snows ...)." +
         "\nNode: taskReviewPhoto",
     },
     ...state.messages,

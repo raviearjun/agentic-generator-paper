@@ -3,7 +3,11 @@ import { Annotation, START, END, StateGraph } from "@langchain/langgraph";
 
 const MetaQuestKnowledgeCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -14,17 +18,23 @@ const MetaQuestKnowledgeCrewAnnotation = Annotation.Root({
 const meta_quest_expert = async (state: typeof MetaQuestKnowledgeCrewAnnotation.State) => {
   const model = new ChatOpenAI({ model: "gpt-4o-mini" });
   const response = await model.invoke([
-    { role: "system", content: "You are a Meta Quest Expert." },
+    {
+      role: "system",
+      content:
+        "You are a Meta Quest Expert."
+        + "\n\nYour task: Answer the user question with the most relevant information from the context and available knowledge sources.\nQuestion: {question}\n\nDo not answer questions that are not related to the context or knowledge sources."
+      ,
+    },
     ...state.messages,
   ]);
   return { messages: [response] };
 };
 
-const graph = new StateGraph(MetaQuestKnowledgeCrewAnnotation)
+const workflow = new StateGraph(MetaQuestKnowledgeCrewAnnotation)
   .addNode("answerQuestionTask", meta_quest_expert)
   .addEdge(START, "answerQuestionTask")
   .addEdge("answerQuestionTask", END);
 
-export const agent = graph.compile();
-agent.name = "MetaQuestKnowledgeCrew";
+export const graph = workflow.compile();
+graph.name = "MetaQuestKnowledgeCrew";
 // Workflow: sequential_pattern

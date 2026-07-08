@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const MarketingPostsCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -46,6 +50,7 @@ async function taskResearch(state: typeof MarketingPostsCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Lead Market Analyst." +
+        "\n\nYour task: Conduct a thorough research about the customer and competitors in the context of {customer_domain}.\nMake sure you find any interesting and relevant information given the current year is 2024.\nWe are working with them on the following project: {project_description}." +
         "\nNode: taskResearch",
     },
     ...state.messages,
@@ -64,6 +69,7 @@ async function taskProjectUnderstanding(state: typeof MarketingPostsCrewAnnotati
       role: "system",
       content:
         "You are a Chief Marketing Strategist." +
+        "\n\nYour task: Understand the project details and the target audience for {project_description}.\nReview any provided materials and gather additional information as needed." +
         "\nNode: taskProjectUnderstanding",
     },
     ...state.messages,
@@ -82,6 +88,7 @@ async function taskMarketingStrategy(state: typeof MarketingPostsCrewAnnotation.
       role: "system",
       content:
         "You are a Chief Marketing Strategist." +
+        "\n\nYour task: Formulate a comprehensive marketing strategy for the project {project_description} of the customer {customer_domain}.\nUse the insights from the research task and the project understanding task to create a high-quality strategy." +
         "\nNode: taskMarketingStrategy",
     },
     ...state.messages,
@@ -100,6 +107,7 @@ async function taskCampaignIdea(state: typeof MarketingPostsCrewAnnotation.State
       role: "system",
       content:
         "You are a Creative Content Creator." +
+        "\n\nYour task: Develop creative marketing campaign ideas for {project_description}.\nEnsure the ideas are innovative, engaging, and aligned with the overall marketing strategy." +
         "\nNode: taskCampaignIdea",
     },
     ...state.messages,
@@ -118,6 +126,7 @@ async function taskCopyCreation(state: typeof MarketingPostsCrewAnnotation.State
       role: "system",
       content:
         "You are a Creative Content Creator." +
+        "\n\nYour task: Create marketing copies based on the approved campaign ideas for {project_description}.\nEnsure the copies are compelling, clear, and tailored to the target audience." +
         "\nNode: taskCopyCreation",
     },
     ...state.messages,

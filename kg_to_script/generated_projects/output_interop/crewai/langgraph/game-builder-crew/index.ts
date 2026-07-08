@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const GameBuilderCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -46,6 +50,7 @@ async function taskCode(state: typeof GameBuilderCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Senior Software Engineer." +
+        "\n\nYour task: You will create a game using python, these are the instructions:\n\nInstructions\n# ------------\n{game}" +
         "\nNode: taskCode",
     },
     ...state.messages,
@@ -64,6 +69,7 @@ async function taskReview(state: typeof GameBuilderCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Software Quality Control Engineer." +
+        "\n\nYour task: You will create a game using python, these are the instructions:\n\nInstructions\n# ------------\n{game}\n\nUsing the code you got, check for errors. Check for logic errors,\nsyntax errors, missing imports, variable declarations, mismatched brackets,\nand security vulnerabilities." +
         "\nNode: taskReview",
     },
     ...state.messages,
@@ -82,6 +88,7 @@ async function taskEvaluate(state: typeof GameBuilderCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Chief Software Quality Control Engineer." +
+        "\n\nYour task: You are helping create a game using python, these are the instructions:\n\nInstructions\n# ------------\n{game}\n\nYou will look over the code to insure that it is complete and\ndoes the job that it is supposed to do." +
         "\nNode: taskEvaluate",
     },
     ...state.messages,

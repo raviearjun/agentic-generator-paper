@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const BlogcrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -46,6 +50,7 @@ async function taskBiomedicalResearch(state: typeof BlogcrewAnnotation.State) {
       role: "system",
       content:
         "You are a Industry researcher focused on biomedical trends and their applications in AI." +
+        "\n\nYour task: Conduct a thorough research about {weaviate_feature}\nMake sure you find any interesting and relevant information using the web and Weaviate blogs." +
         "\nNode: taskBiomedicalResearch",
     },
     ...state.messages,
@@ -64,6 +69,7 @@ async function taskHealthcareResearch(state: typeof BlogcrewAnnotation.State) {
       role: "system",
       content:
         "You are a AI-savvy marketer specializing in healthcare systems, digital health, and patient engagement.." +
+        "\n\nYour task: Conduct a thorough research about {weaviate_feature}\nMake sure you find any interesting and relevant information using the web and Weaviate blogs." +
         "\nNode: taskHealthcareResearch",
     },
     ...state.messages,
@@ -82,6 +88,7 @@ async function taskFinancialResearch(state: typeof BlogcrewAnnotation.State) {
       role: "system",
       content:
         "You are a Insight analyst exploring innovations in finance, wealth tech, and regulatory tech." +
+        "\n\nYour task: Conduct a thorough research about {weaviate_feature}\nMake sure you find any interesting and relevant information using the web and Weaviate blogs." +
         "\nNode: taskFinancialResearch",
     },
     ...state.messages,

@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const AICrewforscreenwritingAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -57,6 +61,7 @@ async function task1(state: typeof AICrewforscreenwritingAnnotation.State) {
       role: "system",
       content:
         "You are a analyse." +
+        "\n\nYour task: Analyse in much detail the following discussion: ### DISCUSSION: {{discussion}}" +
         "\nNode: task1",
     },
     ...state.messages,
@@ -75,6 +80,7 @@ async function task2(state: typeof AICrewforscreenwritingAnnotation.State) {
       role: "system",
       content:
         "You are a scriptwriter." +
+        "\n\nYour task: Create a dialogue heavy screenplay from the discussion, between two persons. Do NOT write parentheticals. Leave out wrylies. You MUST SKIP directional notes." +
         "\nNode: task2",
     },
     ...state.messages,
@@ -93,6 +99,7 @@ async function task3(state: typeof AICrewforscreenwritingAnnotation.State) {
       role: "system",
       content:
         "You are a formatter." +
+        "\n\nYour task: Format the script exactly like this:   ## (person 1): (first text line from person 1)    ## (person 2): (first text line from person 2) ..." +
         "\nNode: task3",
     },
     ...state.messages,

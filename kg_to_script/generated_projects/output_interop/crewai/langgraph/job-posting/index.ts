@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const JobPostingCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -57,6 +61,7 @@ async function researchCompanyCultureTask(state: typeof JobPostingCrewAnnotation
       role: "system",
       content:
         "You are a Research Analyst." +
+        "\n\nYour task: Analyze the provided company website and the hiring manager's company's domain {company_domain}, description {company_description}. Focus on understanding the company's culture, values, and mission. Identify unique selling points and specific projects or achievements highlighted on the site. Compile a report summarizing these insights, specifically how they can be leveraged in a job posting to attract the right candidates." +
         "\nNode: researchCompanyCultureTask",
     },
     ...state.messages,
@@ -75,6 +80,7 @@ async function researchRoleRequirementsTask(state: typeof JobPostingCrewAnnotati
       role: "system",
       content:
         "You are a Research Analyst." +
+        "\n\nYour task: Based on the hiring manager's needs: {hiring_needs}, identify the key skills, experiences, and qualities the ideal candidate should possess for the role. Consider the company's current projects, its competitive landscape, and industry trends. Prepare a list of recommended job requirements and qualifications that align with the company's needs and values." +
         "\nNode: researchRoleRequirementsTask",
     },
     ...state.messages,
@@ -93,6 +99,7 @@ async function draftJobPostingTask(state: typeof JobPostingCrewAnnotation.State)
       role: "system",
       content:
         "You are a Job Description Writer." +
+        "\n\nYour task: Draft a job posting for the role described by the hiring manager: {hiring_needs}. Use the insights on {company_description} to start with a compelling introduction, followed by a detailed role description, responsibilities, and required skills and qualifications. Ensure the tone aligns with the company's culture and incorporate any unique benefits or opportunities offered by the company. Specific benefits: {specific_benefits}." +
         "\nNode: draftJobPostingTask",
     },
     ...state.messages,
@@ -111,6 +118,7 @@ async function reviewAndEditJobPostingTask(state: typeof JobPostingCrewAnnotatio
       role: "system",
       content:
         "You are a Review and Editing Specialist." +
+        "\n\nYour task: Review the draft job posting for the role {hiring_needs}. Check for clarity, engagement, grammatical accuracy, and alignment with the company's culture and values. Edit and refine the content, ensuring it speaks directly to the desired candidates and accurately reflects the role's unique benefits and opportunities. Provide feedback for any necessary revisions." +
         "\nNode: reviewAndEditJobPostingTask",
     },
     ...state.messages,
@@ -129,6 +137,7 @@ async function industryAnalysisTask(state: typeof JobPostingCrewAnnotation.State
       role: "system",
       content:
         "You are a Research Analyst." +
+        "\n\nYour task: Conduct an in-depth analysis of the industry related to the company's domain {company_domain}. Investigate current trends, challenges, and opportunities within the industry, utilizing market reports, recent developments, and expert opinions. Assess how these factors could impact the role being hired for and the overall attractiveness of the position to potential candidates." +
         "\nNode: industryAnalysisTask",
     },
     ...state.messages,

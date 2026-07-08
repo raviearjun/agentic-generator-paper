@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const StockAnalysisCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -112,6 +116,7 @@ async function taskFinancialAnalysis(state: typeof StockAnalysisCrewAnnotation.S
       role: "system",
       content:
         "You are a The Best Financial Analyst." +
+        "\n\nYour task: Conduct a thorough analysis of {company_stock}'s stock financial health and market performance. This includes examining key financial metrics such as P/E ratio, EPS growth, revenue trends, and debt-to-equity ratio. Also, analyze the stock's performance in comparison to its industry peers and overall market trends." +
         "\nNode: taskFinancialAnalysis",
     },
     ...state.messages,
@@ -130,6 +135,7 @@ async function taskResearch(state: typeof StockAnalysisCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Staff Research Analyst." +
+        "\n\nYour task: Collect and summarize recent news articles, press releases, and market analyses related to the {company_stock} stock and its industry. Pay special attention to any significant events, market sentiments, and analysts' opinions. Also include upcoming events like earnings and others." +
         "\nNode: taskResearch",
     },
     ...state.messages,
@@ -148,6 +154,7 @@ async function taskFilingsAnalysis(state: typeof StockAnalysisCrewAnnotation.Sta
       role: "system",
       content:
         "You are a The Best Financial Analyst." +
+        "\n\nYour task: Analyze the latest 10-Q and 10-K filings from EDGAR for the stock {company_stock}. Focus on Management's Discussion and Analysis, financial statements, insider trading activity, and any disclosed risks. Extract relevant data and insights that could influence the stock's future performance." +
         "\nNode: taskFilingsAnalysis",
     },
     ...state.messages,
@@ -166,6 +173,7 @@ async function taskRecommend(state: typeof StockAnalysisCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Private Investment Advisor." +
+        "\n\nYour task: Review and synthesize the analyses provided by the Financial Analyst and the Research Analyst. Combine these insights to form a comprehensive investment recommendation. Consider all aspects, including financial health, market sentiment, and qualitative data from EDGAR filings. Include insider trading activity and upcoming events like earnings." +
         "\nNode: taskRecommend",
     },
     ...state.messages,

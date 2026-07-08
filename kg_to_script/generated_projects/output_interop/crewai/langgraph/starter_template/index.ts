@@ -5,7 +5,11 @@ import { z } from "zod";
 
 const CustomCrewAnnotation = Annotation.Root({
   messages: Annotation<any[]>({
-    reducer: (_, next) => next,
+    // Append rather than replace: each node only returns its own new
+    // message(s), so the reducer must accumulate history across nodes
+    // or every node past the first only ever sees the immediately
+    // preceding node's output.
+    reducer: (prev, next) => prev.concat(next),
     default: () => [],
   }),
 });
@@ -35,6 +39,7 @@ async function task1(state: typeof CustomCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Define agent 1 role here." +
+        "\n\nYour task: Do something as part of task 1\n\nIf you do your BEST WORK, I'll give you a $10,000 commission!\n\nMake sure to use the most recent data as possible.\n\nUse this variable: {var1}\nAnd also this variable: {var2}" +
         "\nNode: task1",
     },
     ...state.messages,
@@ -53,6 +58,7 @@ async function task2(state: typeof CustomCrewAnnotation.State) {
       role: "system",
       content:
         "You are a Define agent 2 role here." +
+        "\n\nYour task: Take the input from task 1 and do something with it.\n\nIf you do your BEST WORK, I'll give you a $10,000 commission!\n\nMake sure to do something else." +
         "\nNode: task2",
     },
     ...state.messages,
