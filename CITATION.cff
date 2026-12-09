@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software or dataset in your research, please cite the iiWAS 2026 paper below."
+message: "If you use this repository or its artifacts in your research, please cite the iiWAS 2026 companion papers below."
 type: software
-title: "Agento: Generating Executable Agentic AI Systems from Knowledge Graph Specifications"
+title: "Agento: Bidirectional Knowledge Graph Construction and Executable Code Generation for Agentic AI Systems"
 repository-code: "https://github.com/raviearjun/agentic-generator-paper"
 license: CC-BY-4.0
 version: "1.0.0"
-date-released: "2026-07-19"
+date-released: "2026-12-02"
 authors:
   - family-names: "Nadhief"
     given-names: "Ravie Arjun"
@@ -26,10 +26,16 @@ authors:
   - family-names: "Amrizal"
     given-names: "Muhammad Alfian"
     affiliation: "Universitas Gadjah Mada"
+  - family-names: "Herwanto"
+    given-names: "Guntur Budi"
+    affiliation: "Universitas Gadjah Mada"
   - family-names: "Kurniawan"
     given-names: "Kabul"
     email: "kabul.kurniawan@ugm.ac.id"
     affiliation: "Universitas Gadjah Mada"
+  - family-names: "Kiesling"
+    given-names: "Elmar"
+    affiliation: "Vienna University of Economics and Business"
   - family-names: "Ekelhart"
     given-names: "Andreas"
     affiliation: "SBA Research / University of Vienna"
@@ -53,12 +59,51 @@ preferred-citation:
       given-names: "Kabul"
     - family-names: "Ekelhart"
       given-names: "Andreas"
-  collection-title: "Proceedings of the International Conference on Information Integration and Web Intelligence (iiWAS 2026)"
+  collection-title: "Information Integration and Web Intelligence (iiWAS 2026)"
   series: "Lecture Notes in Computer Science"
   volume: 17298
-  start: 1
-  end: 15
-  year: 2027
+  start: 207
+  end: 221
+  year: 2026
   publisher:
     name: "Springer Nature Switzerland"
   doi: "10.1007/978-3-032-45766-0_17"
+references:
+  - type: conference-paper
+    title: "Constructing Knowledge Graphs from Agentic AI Frameworks"
+    authors:
+      - family-names: "Kinanti"
+        given-names: "Naura Ranantya"
+      - family-names: "Nadhief"
+        given-names: "Ravie Arjun"
+      - family-names: "Kurniawan"
+        given-names: "Kabul"
+      - family-names: "Herwanto"
+        given-names: "Guntur Budi"
+      - family-names: "Kiesling"
+        given-names: "Elmar"
+      - family-names: "Ekelhart"
+        given-names: "Andreas"
+    collection-title: "Information Integration and Web Intelligence (iiWAS 2026)"
+    series: "Lecture Notes in Computer Science"
+    volume: 17298
+    start: 192
+    end: 206
+    year: 2026
+    publisher:
+      name: "Springer Nature Switzerland"
+    doi: "10.1007/978-3-032-45766-0_16"
+  - type: conference-paper
+    title: "AgentO: An Ontology for Modeling Agentic AI Systems"
+    authors:
+      - family-names: "Ekelhart"
+        given-names: "Andreas"
+      - family-names: "Kurniawan"
+        given-names: "Kabul"
+      - family-names: "Ekaputra"
+        given-names: "Fajar J."
+      - family-names: "Kiesling"
+        given-names: "Elmar"
+    collection-title: "Proceedings of the Extended Semantic Web Conference (ESWC)"
+    year: 2025
+    doi: "10.5281/zenodo.18342624"
