@@ -1,19 +1,26 @@
 # Agento: Cross-Framework Code Generation as Proof-of-Concept Validation for the AgentO Ontology
 
 [![Ontology](https://img.shields.io/badge/Ontology-AgentO-blue.svg)](https://w3id.org/agentic-ai/onto)
-[![Paper](https://img.shields.io/badge/Paper-ESWC%202025-red.svg)](_ESWC25__Ontology_for_Agentic_AI_Systems.pdf)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18342624-blue.svg)](https://doi.org/10.5281/zenodo.18342624)
-[![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Paper](https://img.shields.io/badge/Paper-iiWAS%202026%20(LNCS)-red.svg)](https://doi.org/10.1007/978-3-032-45766-0_17)
+[![Base Paper](https://img.shields.io/badge/Base%20Paper-ESWC%202025-orange.svg)](https://doi.org/10.5281/zenodo.18342624)
+[![License](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://www.python.org/)
 [![SPARQL](https://img.shields.io/badge/SPARQL-Endpoint-orange.svg)](https://w3id.org/agentic-ai/sparql)
 
-This repository implements an extension of the following peer-reviewed publication:
+This repository contains the official code, Knowledge Graph artifacts, and evaluation suite for:
+
+> **Generating Executable Agentic AI Systems from Knowledge Graph Specifications**
+> *The 28th International Conference on Information Integration and Web Intelligence (iiWAS 2026), Springer LNCS 17298, pp. 1–15*
+> Ravie Arjun Nadhief<sup>1</sup>, Naura Ranantya Kinanti<sup>1</sup>, Jihan Dwi Athanaya<sup>1</sup>, Geraldine Angelie Tari Damauly Hutagalung<sup>1</sup>, Jocelin Marella Ramadhaniska<sup>1</sup>, Muhammad Alfian Amrizal<sup>1</sup>, Kabul Kurniawan<sup>1,2</sup>, Andreas Ekelhart<sup>3,4</sup>
+> DOI: [10.1007/978-3-032-45766-0_17](https://doi.org/10.1007/978-3-032-45766-0_17)
+
+It extends the **AgentO** ontology introduced in:
 
 > **AgentO: An Ontology for Modeling Agentic AI Systems**
 > *Extended Semantic Web Conference (ESWC 2025)*
-> Andreas Ekelhart<sup>1,2</sup>, Kabul Kurniawan<sup>3</sup>, Fajar J. Ekaputra<sup>4</sup>, Elmar Kiesling<sup>4</sup>
+> Andreas Ekelhart<sup>3,4</sup>, Kabul Kurniawan<sup>1,2</sup>, Fajar J. Ekaputra<sup>5</sup>, Elmar Kiesling<sup>5</sup>
 >
-> <sup>1</sup>University of Vienna, Austria &nbsp;&nbsp; <sup>2</sup>SBA Research, Vienna, Austria &nbsp;&nbsp; <sup>3</sup>Universitas Gadjah Mada, Indonesia &nbsp;&nbsp; <sup>4</sup>Vienna University of Economics and Business, Austria
+> <sup>1</sup>Universitas Gadjah Mada, Indonesia &nbsp;&nbsp; <sup>2</sup>Center for Cryptography and Cybersecurity Research, UGM &nbsp;&nbsp; <sup>3</sup>SBA Research, Vienna, Austria &nbsp;&nbsp; <sup>4</sup>University of Vienna, Austria &nbsp;&nbsp; <sup>5</sup>Vienna University of Economics and Business, Austria
 
 ---
 
@@ -157,7 +164,8 @@ Generative validity of the ontology is assessed through an automated five-metric
 ```
 .
 ├── agentO.ttl                            # AgentO ontology definition (OWL/RDF)
-├── legacy_reports/                       # Historical evaluation reports (reference only)
+├── CITATION.cff                          # Machine-readable citation metadata
+├── LICENSE                               # CC BY 4.0 license
 │
 ├── script_to_kg/                         # Pipeline 1: Script → KG
 │   ├── src/
@@ -296,7 +304,23 @@ The implementation provides empirical validation of AgentO's generative complete
 
 ## Citation
 
-If this work or the AgentO ontology is used in research, please cite the ESWC 2025 paper:
+If you use this repository, generated workflows, or evaluation suite in your research, please cite the **iiWAS 2026** paper (reproducibility snapshot tagged as [`v1.0-iiwas2026`](https://github.com/raviearjun/agentic-generator-paper/releases/tag/v1.0-iiwas2026)):
+
+```bibtex
+@inproceedings{nadhief2027generating,
+  title     = {Generating Executable Agentic {AI} Systems from Knowledge Graph Specifications},
+  author    = {Nadhief, Ravie Arjun and Kinanti, Naura Ranantya and Athanaya, Jihan Dwi and Hutagalung, Geraldine Angelie Tari Damauly and Ramadhaniska, Jocelin Marella and Amrizal, Muhammad Alfian and Kurniawan, Kabul and Ekelhart, Andreas},
+  booktitle = {Proceedings of the International Conference on Information Integration and Web Intelligence (iiWAS 2026)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {17298},
+  pages     = {1--15},
+  year      = {2027},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-45766-0_17}
+}
+```
+
+If you also use the underlying **AgentO** ontology, please cite the ESWC 2025 paper:
 
 ```bibtex
 @inproceedings{ekelhart2025agento,

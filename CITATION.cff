@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset in your research, please cite the iiWAS 2026 paper below."
+type: software
+title: "Agento: Generating Executable Agentic AI Systems from Knowledge Graph Specifications"
+repository-code: "https://github.com/raviearjun/agentic-generator-paper"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-07-19"
+authors:
+  - family-names: "Nadhief"
+    given-names: "Ravie Arjun"
+    email: "arjunnadhief@gmail.com"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Kinanti"
+    given-names: "Naura Ranantya"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Athanaya"
+    given-names: "Jihan Dwi"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Hutagalung"
+    given-names: "Geraldine Angelie Tari Damauly"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Ramadhaniska"
+    given-names: "Jocelin Marella"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Amrizal"
+    given-names: "Muhammad Alfian"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Kurniawan"
+    given-names: "Kabul"
+    email: "kabul.kurniawan@ugm.ac.id"
+    affiliation: "Universitas Gadjah Mada"
+  - family-names: "Ekelhart"
+    given-names: "Andreas"
+    affiliation: "SBA Research / University of Vienna"
+preferred-citation:
+  type: conference-paper
+  title: "Generating Executable Agentic AI Systems from Knowledge Graph Specifications"
+  authors:
+    - family-names: "Nadhief"
+      given-names: "Ravie Arjun"
+    - family-names: "Kinanti"
+      given-names: "Naura Ranantya"
+    - family-names: "Athanaya"
+      given-names: "Jihan Dwi"
+    - family-names: "Hutagalung"
+      given-names: "Geraldine Angelie Tari Damauly"
+    - family-names: "Ramadhaniska"
+      given-names: "Jocelin Marella"
+    - family-names: "Amrizal"
+      given-names: "Muhammad Alfian"
+    - family-names: "Kurniawan"
+      given-names: "Kabul"
+    - family-names: "Ekelhart"
+      given-names: "Andreas"
+  collection-title: "Proceedings of the International Conference on Information Integration and Web Intelligence (iiWAS 2026)"
+  series: "Lecture Notes in Computer Science"
+  volume: 17298
+  start: 1
+  end: 15
+  year: 2027
+  publisher:
+    name: "Springer Nature Switzerland"
+  doi: "10.1007/978-3-032-45766-0_17"
