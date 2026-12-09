@@ -1,0 +1,13 @@
+{
+  "framework": "langgraph",
+  "language": "typescript",
+  "pattern": "branching",
+  "generated_files": [
+    ".env.example",
+    "index.ts",
+    "package.json",
+    "run.ts",
+    "tsconfig.json"
+  ],
+  "timestamp": "2026-07-28T11:43:18.233393+00:00"
+}

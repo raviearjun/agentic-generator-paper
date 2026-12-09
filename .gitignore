@@ -1,30 +1,42 @@
-# Python cache & virtual environment
+# Python cache, virtual environments, and build artifacts
 __pycache__/
-.gitignore
-*.pyc
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
 venv/
 .venv/
 **/.venv/
-.env
 .agento-env/
-.claude
-paper/
 
-# Output / generated code
-output/*.py
+# Node.js dependencies and local lockfiles
+**/node_modules/
+/package.json
+/package-lock.json
+kg_to_script/generated_projects/**/package-lock.json
+
+# Environment secrets and logs
+.env
+.env.*
+!.env.example
+!.env.sample
 *.log
-*.md
-*.json
-!README.md
-*.txt
 
-# IDE settings
+# OS, editor, and Office temporary files
+.DS_Store
+Thumbs.db
+~$*
 .vscode/
 .idea/
 
-# Big directories
-node_modules/
+# Local working notes, paper drafts, and non-repo artifacts
+.claude/
+CLAUDE.md
+METRIC_NAMING_UPDATES.md
+paper/
+publish_check/
 legacy_reports/
-*.pdf
-
-.DS_Store
+script_to_kg/visualization/
+_ESWC25__Ontology_for_Agentic_AI_Systems.pdf
+kg_to_script/evaluation_reports/*.md
+kg_to_script/evaluation_reports/**/*.md
